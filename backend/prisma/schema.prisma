@@ -20,7 +20,8 @@ model Equipment {
   id                 Int         @unique @default(autoincrement())
   name               String
   patrimony          String      @unique
-  local              String      @default("Não informado")
+  localId            Int?
+  local              Local?      @relation(fields: [localId], references: [id], onDelete: SetNull)
   status             String
   imageUrl           String?
   acquisitionDate    DateTime?
@@ -68,11 +69,12 @@ model WorkOrder {
 }
 
 model Local {
-  id           Int     @unique @default(autoincrement())
+  id           Int         @unique @default(autoincrement())
   cep          String
   city         String
   state        String
   cnpj         String?
   nameLocation String
   sector       String
+  equipments   Equipment[]
 }

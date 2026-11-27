@@ -4,6 +4,7 @@ const {uploadEquipmentImage} = require("./supabaseStorageService");
 
 const getAllEquipments = async () => {
     return await prisma.equipment.findMany({
+        include: { local: true },
         orderBy: { id: "desc" }
     });
 };
@@ -12,7 +13,8 @@ const getEquipmentById = async (id) => {
     return await prisma.equipment.findUnique({
         where: {
             id: Number(id)
-        }
+        },
+        include: { local: true }
     });
 };
 
@@ -20,6 +22,7 @@ const createEquipment = async (payload, file) => {
     const imageUrl = await uploadEquipmentImage(file);
 
     const categoryId = Number(payload.categoryId);
+    const localId = Number(payload.localId);
     const acquisitionDate = payload.acquisitionDate? new Date(`${payload.acquisitionDate}T00:00:00`) : null;
     const nextPreventiveDate = payload.nextPreventiveDate ? new Date(`${payload.nextPreventiveDate}T00:00:00`) : null;
 
@@ -27,7 +30,7 @@ const createEquipment = async (payload, file) => {
         data: {
             name: payload.name?.trim(),
             patrimony: payload.patrimony?.trim(),
-            local: payload.local,
+            localId: Number.isNaN(localId) ? null : localId,
             status: payload.status || "Ativo",
             categoryId: Number.isNaN(categoryId) ? null : categoryId,
             acquisitionDate,
@@ -37,60 +40,21 @@ const createEquipment = async (payload, file) => {
     });
 };
 
-// const createEquipment = async (data) => {
-//     const { name, patrimony: equipmentPatrimony, local, status, acquisitionDate, categoryId, nextPreventiveDate } = data;
 
-//     if (!name || !equipmentPatrimony || !local || !status || !Number(categoryId)) {
-//         const error = new Error("Dados marcados com * são obrigatórios!");
-//         error.statusCode = 400;
-//         throw error;
-//     }
+const update = async (id, data, file) => {
+    const uploadImage = await uploadEquipmentImage(file);
+    
+    const { name, patrimony, localId, status, acquisitionDate, categoryId, nextPreventiveDate } = data;
 
-//     const acquisition = acquisitionDate ? new Date(acquisitionDate) : null;
-//     const nextPreventive = nextPreventiveDate ? new Date(nextPreventiveDate) : null;
+    const equipmentById = await prisma.equipment.findUnique({
+        where: {
+            id: Number(id)
+        }
+    });
 
-//     if (!acquisitionDate || !nextPreventiveDate) {
-//         const error = new Error("Informe datas válidas para o equipamento.");
-//         error.statusCode = 400;
-//         throw error;
-//     }
+    const imageUrl = uploadImage ?? "Sem Imagem";
 
-//     data = {
-//         name,
-//         patrimony: equipmentPatrimony,
-//         local,
-//         status,
-//         acquisitionDate: acquisition,
-//         categoryId: Number(categoryId),
-//         nextPreventiveDate: nextPreventive
-//     };
-
-//     try {
-//         const patrimony = await prisma.equipment.findUnique({
-//             where: {
-//                 patrimony: data.patrimony
-//             }
-//         })
-
-//         if (patrimony) {
-//             const error = new Error("Esse patrimônio já tem cadastro, verifique no sistema!");
-//             error.statusCode = 409;
-//             throw error;
-//         }
-
-//         return await prisma.equipment.create({
-//             data
-//         });
-//     } catch (err) {
-//         console.error("Erro ao criar:", err.message);
-//         throw err;
-//     }
-// };
-
-const update = async (id, data) => {
-    const { name, patrimony, local, status, acquisitionDate, categoryId, nextPreventiveDate } = data;
-
-    if (!name || !patrimony || !local || !status || !Number(categoryId)) {
+    if (!name || !patrimony || !localId || !status || !Number(categoryId)) {
         const error = new Error("Dados marcados com * são obrigatórios!");
         error.statusCode = 400;
         throw error;
@@ -108,11 +72,12 @@ const update = async (id, data) => {
     data = {
         name,
         patrimony,
-        local,
+        localId: Number(localId),
         status,
         acquisitionDate: acquisition,
         categoryId: Number(categoryId),
-        nextPreventiveDate: nextPreventive
+        nextPreventiveDate: nextPreventive,
+        imageUrl
     };
 
     try {

@@ -36,7 +36,7 @@ const deleteEquipment = async (req, res) => {
 
 const editEquipment = async (req, res) => {
     try {
-        await equipmentService.update(req.params.id, req.body);
+        await equipmentService.update(req.params.id, req.body, req.file);
         return res.status(204).send();
     } catch (err) {
         return res.status(err.statusCode || 400).json({ message: err.message });

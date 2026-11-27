@@ -12,11 +12,7 @@ async function uploadEquipmentImage(file) {
         return null;
     }
 
-    // const typeUpload = file.originalname.split(".").pop()?.toLowerCase();
-    // const ext = typeUpload && typeUpload.length <= 5 ? typeUpload : "jpg";
-
     const fileName = `equipment-${Date.now()}-${file.originalname}`;
-
     const { error } = await supabase.storage
         .from(BUCKET_NAME)
         .upload(fileName, file.buffer, {
