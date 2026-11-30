@@ -40,11 +40,42 @@
             <main class="col-md-9 col-lg-10 p-4">
                 <h1 class="d-flex align-items-center justify-content-center mb-3">Ordens de Serviço</h1>
                 <form id="searchForm" class="row g-3 mb-4">
-                    <div class="col-md-8">
+                    <div class="col-md-3">
                         <input id="searchInput" type="text" class="form-control" placeholder="Pesquisar ordem, equipamento ou técnico">
                     </div>
-                    <div class="col-md-4">
-                        <button type="button" class="btn btn-primary w-100">Pesquisar</button>
+                    <div class="col-md-2">
+                        <select id="filterPriority" class="form-select">
+                            <option value="">Todas as prioridades</option>
+                            <option value="Baixa">Baixa</option>
+                            <option value="Média">Média</option>
+                            <option value="Alta">Alta</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <select id="filterEquipment" class="form-select">
+                            <option value="">Todos os equipamentos</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <select id="filterStatus" class="form-select">
+                            <option value="">Todos os status</option>
+                            <option value="Aberta">Aberta</option>
+                            <option value="Em andamento">Em andamento</option>
+                            <option value="Concluída">Concluída</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <select id="filterTechnician" class="form-select">
+                            <option value="">Todos os técnicos</option>
+                        </select>
+                    </div>
+                    <div class="col-md-1 d-flex gap-2">
+                        <button id="btnFilterWorkOrders" type="button" class="btn btn-primary" title="Filtrar">
+                            <i class="bi bi-funnel"></i>
+                        </button>
+                        <button id="btnClearWorkOrderFilters" type="button" class="btn btn-secondary" title="Limpar filtros">
+                            <i class="bi bi-x-lg"></i>
+                        </button>
                     </div>
                 </form>
                 <div class="row g-4 mb-2">

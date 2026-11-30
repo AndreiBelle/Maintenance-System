@@ -24,6 +24,10 @@ const logoutButton = document.querySelector('#logoutButton');
 const userInfo = document.querySelector('#userInfo');
 
 const searchInput = document.getElementById('searchInput');
+const filterTechnicianStatus = document.getElementById('filterTechnicianStatus');
+const btnFilterTechnicians = document.getElementById('btnFilterTechnicians');
+const btnClearTechnicianFilters = document.getElementById('btnClearTechnicianFilters');
+const technicianSearchForm = document.getElementById('technicianSearchForm');
 
 let allTechnicians = [];
 
@@ -72,11 +76,10 @@ async function loadTechnicians() {
 }
 
 function renderTechnicians(technicians) {
+    techniciansTable.innerHTML = "";
 
     if(technicians.length > 0)  {
         technicians.forEach(technician => {
-            techniciansTable.innerHTML = "";
-
             const row = document.createElement("tr");
 
             row.innerHTML = `<td>${technician.name}</td>
@@ -88,13 +91,28 @@ function renderTechnicians(technicians) {
             techniciansTable.appendChild(row);
         });
     } else {
-        techniciansTable.innerHTML = `<tr><td colspan="4" style="text-align: center;">Nenhum equipamento encontrado.</td></tr>`;
+        techniciansTable.innerHTML = `<tr><td colspan="4" style="text-align: center;">Nenhum técnico encontrado.</td></tr>`;
     }
 
     activeTechniciansTotal.textContent = allTechnicians.filter(
         (technician) => technician.status === 'Ativo'
     ).length;
 
+}
+
+function filterTechnicians() {
+    const term = searchInput.value.toLowerCase();
+    const status = filterTechnicianStatus.value;
+
+    const result = allTechnicians.filter(technician =>
+        (!term
+            || technician.name.toLowerCase().includes(term)
+            || technician.email.toLowerCase().includes(term)
+            || technician.specialty.toLowerCase().includes(term))
+        && (!status || technician.status === status)
+    );
+
+    renderTechnicians(result);
 }
 
 async function getTechnicianById(id) {
@@ -239,6 +257,7 @@ btnDeleteTechnician.addEventListener('click', () => {
     window.showConfirm(
         'Excluir Técnico',
         'Tem certeza que deseja apagar este técnico permanentemente?',
+        "","Sim, Apagar!",
         async () => {
             try {
                 await deleteTechnician(id);
@@ -252,14 +271,16 @@ btnDeleteTechnician.addEventListener('click', () => {
     );
 });
 
-searchInput.addEventListener("input", () => {
-    const term = searchInput.value.toLowerCase();
+searchInput.addEventListener('input', filterTechnicians);
+filterTechnicianStatus.addEventListener('change', filterTechnicians);
+btnFilterTechnicians.addEventListener('click', filterTechnicians);
 
-    const result = allTechnicians.filter(technician =>
-        technician.name.toLowerCase().includes(term) ||
-        technician.email.toLowerCase().includes(term) ||
-        technician.specialty.toLowerCase().includes(term)
-    );
-    
-    renderTechnicians(result);
+btnClearTechnicianFilters.addEventListener('click', () => {
+    searchInput.value = '';
+    filterTechnicianStatus.value = '';
+    filterTechnicians();
+});
+
+technicianSearchForm.addEventListener('submit', (event) => {
+    event.preventDefault();
 });

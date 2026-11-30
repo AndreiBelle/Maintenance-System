@@ -48,12 +48,24 @@
 
             <main class="col-md-9 col-lg-10 p-4 mb-4">
                 <h1 class="d-flex align-items-center justify-content-center mb-3">Técnicos</h1>
-                <form class="row g-3 mb-4">
-                    <div class="col-md-8">
+                <form id="technicianSearchForm" class="row g-3 mb-4">
+                    <div class="col-md-5">
                         <input id="searchInput" type="text" class="form-control" placeholder="Pesquisar técnico">
                     </div>
-                    <div class="col-md-4">
-                        <button type="button" class="btn btn-primary w-100">Pesquisar</button>
+                    <div class="col-md-3">
+                        <select id="filterTechnicianStatus" class="form-select">
+                            <option value="">Todos os status</option>
+                            <option value="Ativo">Ativo</option>
+                            <option value="Inativado">Inativado</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4 d-flex gap-2">
+                        <button id="btnFilterTechnicians" type="button" class="btn btn-primary" title="Filtrar">
+                            <i class="bi bi-funnel"></i>
+                        </button>
+                        <button id="btnClearTechnicianFilters" type="button" class="btn btn-secondary" title="Limpar filtros">
+                            <i class="bi bi-x-lg"></i>
+                        </button>
                     </div>
                 </form>
 

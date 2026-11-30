@@ -10,6 +10,11 @@ const categoriesEndPoint = 'http://localhost:3000/categories';
 const modalEquipment = document.getElementById("equipamentModel");
 const modal = new bootstrap.Modal(modalEquipment, {focus: false});
 const modalTitle = document.querySelector("#modal-title");
+const equipmentForm = document.getElementById("equipmentForm");
+
+const equipmentPhoto = document.getElementById('equipmentPhoto');
+const textImage = document.getElementById('textImage');
+const imageUrl = document.getElementById('imageEquipment');
 
 const modalLocalElement = document.getElementById("localModal");
 const modalLocal = new bootstrap.Modal(modalLocalElement);
@@ -48,6 +53,13 @@ const localModalTitle = document.getElementById("localModalTitle");
 
 const searchInput = document.getElementById('searchInput');
 const searchLocals = document.getElementById('searchLocals');
+const filterEquipmentStatus = document.getElementById('filterEquipmentStatus');
+const btnFilterEquipments = document.getElementById('btnFilterEquipments');
+const btnClearEquipmentFilters = document.getElementById('btnClearEquipmentFilters');
+const btnFilterLocals = document.getElementById('btnFilterLocals');
+const btnClearLocalFilters = document.getElementById('btnClearLocalFilters');
+const equipmentSearchForm = document.getElementById('equipmentSearchForm');
+const localSearchForm = document.getElementById('localSearchForm');
 
 let allEquipments = [];
 let allCategories = [];
@@ -108,7 +120,6 @@ async function loadEquipments() {
 async function saveEquipments() {
     try {
         
-        const equipmentForm = document.getElementById("equipmentForm");
         const formData = new FormData(equipmentForm);
 
         const idToken = await verifyTokenAndUser();
@@ -305,26 +316,29 @@ function localSelectRender(locals) {
 
     locals.forEach(local => {
         const option = document.createElement("option");
-        option.value = local.nameLocation;
+        option.value = local.id;
         option.textContent = `${local.nameLocation} - ${local.sector} (${local.city}/${local.state})`;
         equipamentLocal.appendChild(option);
     });
 
-    if (locals.some(local => local.nameLocation === selectedLocal)) {
+    if (locals.some(local => String(local.id) === String(selectedLocal))) {
         equipamentLocal.value = selectedLocal;
     }
 }
 
-async function editEquipment(id, equipment) {
+async function editEquipment(id) {
+    const formData = new FormData(equipmentForm)
+
     const idToken = await verifyTokenAndUser();
+
+    
     try{
         const data = await fetch(`${endPoint}/${id}`,{
             method: 'PUT',
             headers:{
                 Authorization: `Bearer ${idToken}`,
-                'Content-Type': 'application/json'
             },
-            body: JSON.stringify(equipment)
+            body: formData
         })
 
         if (!data.ok) {
@@ -384,7 +398,7 @@ function equipamentsTableRender(equipmentsList) {
 
             row.innerHTML = `<td>${equipment.name}</td>
             <td>${equipment.patrimony}</td>
-            <td>${equipment.local}</td>
+            <td>${equipment.local?.nameLocation || "Não informado"}</td>
             <td>${status}</td>
             <td> <button class="btn btn-info btnEdit" data-id="${equipment.id}">Editar</button>
             </td>  
@@ -392,7 +406,7 @@ function equipamentsTableRender(equipmentsList) {
             equipamentsTable.appendChild(row);
         });
     } else {
-        equipamentsTable.innerHTML = `<tr><td colspan="4" style="text-align: center;">Nenhum equipamento encontrado.</td></tr>`;
+        equipamentsTable.innerHTML = `<tr><td colspan="5" style="text-align: center;">Nenhum equipamento encontrado.</td></tr>`;
     }
 
     dashboardRefresh(allEquipments);
@@ -421,6 +435,35 @@ function localtabelRender(localsList) {
 function dashboardRefresh(equipmentsList) {
     activesTotal.textContent = equipmentsList.filter(equipment => equipment.status !== "Inativo").length;
     console.log("Dashboard Atualizado!");
+}
+
+function filterEquipments() {
+    const term = searchInput.value.toLowerCase();
+    const status = filterEquipmentStatus.value;
+
+    const result = allEquipments.filter(equipment =>
+        (!term
+            || equipment.name.toLowerCase().includes(term)
+            || String(equipment.patrimony || "").toLowerCase().includes(term)
+            || (equipment.local?.nameLocation || "").toLowerCase().includes(term))
+        && (!status || equipment.status === status)
+    );
+
+    equipamentsTableRender(result);
+}
+
+function filterLocals() {
+    const term = searchLocals.value.toLowerCase();
+
+    const result = allLocals.filter(local =>
+        !term
+        || local.nameLocation.toLowerCase().includes(term)
+        || local.city.toLowerCase().includes(term)
+        || local.state.toLowerCase().includes(term)
+        || local.sector.toLowerCase().includes(term)
+    );
+
+    localtabelRender(result);
 }
 
 btnNewEquipament.addEventListener("click", async () => {
@@ -567,6 +610,7 @@ btnDeleteLocal.addEventListener('click', (event) => {
     showConfirm(
         'Excluir Local',
         'Tem certeza que deseja apagar este item permanentemente?',
+        "","Sim, Apagar!",
         async () => {
             try {
                 await deleteLocal(localId);
@@ -590,6 +634,7 @@ equipamentsTable.addEventListener('click', async (event) => {
             showConfirm(
                 'Excluir Equipamento', 
                 'Tem certeza que deseja apagar este item permanentemente?', 
+                "","Sim, Apagar!",
                 async () => {
                     if (await equipamentDelete(equipmentId)) {
                         modal.hide();
@@ -610,30 +655,43 @@ equipamentsTable.addEventListener('click', async (event) => {
             }
 
             const equipment = await response.json()
-
+            console.log(equipment);
             equipamentName.value = equipment.name;
             equipmentPatrimony.value = equipment.patrimony;
-            equipamentLocal.value = equipment.local;
+            equipamentLocal.value = equipment.localId || "";
             equipamentStatus.value = equipment.status;
             equipmentAcquisitionDate.value = equipment.acquisitionDate ? equipment.acquisitionDate.slice(0, 10) : "";
             equipmentCategory.value = equipment.categoryId || "";
             nextPreventiveDate.value = equipment.nextPreventiveDate ? equipment.nextPreventiveDate.slice(0, 10) : "";
 
-            const imageModal = document.createElement("div");
 
-            if(equipment.imageUrl && equipment.imageUrl.length > 0) {
-                equipment.imageUrl.forEach(img => {
-                    imageModal.innerHTML = `<img src="${img}" alt="Imagem do equipamento ${equipment.name}"></img>`
-
-                    modalEquipment.appendChild(imageModal);
-                })
+            if(equipment.id == equipmentId && equipment.imageUrl) {
+                imageUrl.src = equipment.imageUrl;
+                imageUrl.alt = `Imagem do equipamento ${equipment.name}`
+                textImage.textContent = "Editar foto do equipamento"
+                
             } else {
-                imageModal.innerHTML = `<tr><td colspan="4" style="text-align: center;">Nenhum local encontrado.</td></tr>`;
+                console.log(equipment.id, "===", equipmentId, "|", equipment.imageUrl,);
+                textImage.classList.add('d-none');
+                equipmentPhoto.classList.add('d-none');
+
+                imageUrl.src = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Item_sem_imagem.svg/500px-Item_sem_imagem.svg.png?utm_source=pt.wikipedia.org&utm_campaign=index&utm_content=thumbnail';
+                imageUrl.style = 'cursor: pointer; width: 100%; height: 100%;' 
+                imageUrl.addEventListener('click', () => {
+                    equipmentPhoto.click();
+                })
+                equipmentPhoto.addEventListener('change', () => {
+                    const image = equipmentPhoto.files[0];
+                    imageUrl.src = URL.createObjectURL(image);
+                })
+
             }
 
             btnSave.textContent = "Editar";
+            
             btnSave.dataset.id = equipment.id;
             modalTitle.textContent = "Editar Equipamento";
+
             btnDeleteEquipament.classList.remove('d-none');
             modal.show();
         } catch (err) {
@@ -650,31 +708,31 @@ modalEquipment.addEventListener("click", async (event) => {
         return;
     }
 
-    const equipment = {
-        name: equipamentName.value,
-        patrimony: equipmentPatrimony.value,
-        local: equipamentLocal.value,
-        status: equipamentStatus.value,
-        acquisitionDate: equipmentAcquisitionDate.value
-            ? new Date(`${equipmentAcquisitionDate.value}T00:00:00`).toISOString()
-            : null,
-        categoryId: Number(equipmentCategory.value),
-        nextPreventiveDate: nextPreventiveDate.value
-            ? new Date(`${nextPreventiveDate.value}T00:00:00`).toISOString()
-            : null
-    };
+    // const equipment = {
+    //     name: equipamentName.value,
+    //     patrimony: equipmentPatrimony.value,
+    //     local: equipamentLocal.value,
+    //     status: equipamentStatus.value,
+    //     acquisitionDate: equipmentAcquisitionDate.value
+    //         ? new Date(`${equipmentAcquisitionDate.value}T00:00:00`).toISOString()
+    //         : null,
+    //     categoryId: Number(equipmentCategory.value),
+    //     nextPreventiveDate: nextPreventiveDate.value
+    //         ? new Date(`${nextPreventiveDate.value}T00:00:00`).toISOString()
+    //         : null,
+        
+    // };
 
-    if (!equipment.local || !equipment.categoryId) {
-        showNotify("Selecione um local e uma categoria cadastrados.", "danger");
-        return;
-    }
+    // if (!equipment.local || !equipment.categoryId) {
+    //     showNotify("Selecione um local e uma categoria cadastrados.", "danger");
+    //     return;
+    // }
 
     if (event.target.textContent.includes('Editar')) {
         event.preventDefault();
         const equipmentId = event.target.dataset.id;
-
         try {
-            const retorno = await editEquipment(equipmentId, equipment);
+            const retorno = await editEquipment(equipmentId);
 
             if (retorno !== undefined) {
                 modal.hide();
@@ -699,22 +757,28 @@ modalEquipment.addEventListener("click", async (event) => {
 equipmentCategory.addEventListener('change', updateNextPreventiveDate);
 equipmentAcquisitionDate.addEventListener('input', updateNextPreventiveDate);
 
-searchInput.addEventListener("input", () => {
-    const term = searchInput.value.toLowerCase();
+searchInput.addEventListener('input', filterEquipments);
+filterEquipmentStatus.addEventListener('change', filterEquipments);
+btnFilterEquipments.addEventListener('click', filterEquipments);
 
-    const result = allEquipments.filter(equipament => 
-        equipament.name.toLowerCase().includes(term)
-    );
-    
-    equipamentsTableRender(result);
+btnClearEquipmentFilters.addEventListener('click', () => {
+    searchInput.value = '';
+    filterEquipmentStatus.value = '';
+    filterEquipments();
 });
 
-searchLocals.addEventListener("input", () => {
-    const term = searchLocals.value.toLowerCase();
+equipmentSearchForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+});
 
-    const result = allLocals.filter(locals => 
-        locals.nameLocation.toLowerCase().includes(term)
-    );
-    
-    localtabelRender(result);
+searchLocals.addEventListener('input', filterLocals);
+btnFilterLocals.addEventListener('click', filterLocals);
+
+btnClearLocalFilters.addEventListener('click', () => {
+    searchLocals.value = '';
+    filterLocals();
+});
+
+localSearchForm.addEventListener('submit', (event) => {
+    event.preventDefault();
 });

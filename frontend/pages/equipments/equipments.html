@@ -51,13 +51,25 @@
             </aside>
             <main class="col-md-9 col-lg-10 p-4">
                 <h1 class="d-flex align-items-center justify-content-center mb-3">Equipamentos</h1>
-                <form class="row g-3 mb-4">
-                    <div class="col-md-8">
+                <form id="equipmentSearchForm" class="row g-3 mb-4">
+                    <div class="col-md-5">
                         <input id="searchInput" type="text" class="form-control" placeholder="Pesquisar equipamento">
                     </div>
-                    <div class="col-md-4">
-                        <button type="button" class="btn btn-primary w-100">
-                            Pesquisar
+                    <div class="col-md-3">
+                        <select id="filterEquipmentStatus" class="form-select">
+                            <option value="">Todos os status</option>
+                            <option value="Ativo">Ativo</option>
+                            <option value="Corretiva">Manutenção Corretiva</option>
+                            <option value="Preventiva">Manutenção Preventiva</option>
+                            <option value="Inativo">Inativo</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4 d-flex gap-2">
+                        <button id="btnFilterEquipments" type="button" class="btn btn-primary" title="Filtrar">
+                            <i class="bi bi-funnel"></i>
+                        </button>
+                        <button id="btnClearEquipmentFilters" type="button" class="btn btn-secondary" title="Limpar filtros">
+                            <i class="bi bi-x-lg"></i>
                         </button>
                     </div>
                 </form>
@@ -94,13 +106,16 @@
                 </div>
                 <div class="row">
                     <h1 class="d-flex justify-content-center mt-3 mb-3">Locais cadastrados</h1>
-                    <form class="row g-3 mb-4">
+                    <form id="localSearchForm" class="row g-3 mb-4">
                         <div class="col-md-8">
                             <input id="searchLocals" type="text" class="form-control" placeholder="Pesquisar Locais">
                         </div>
-                        <div class="col-md-4">
-                            <button type="button" class="btn btn-primary w-100">
-                                Pesquisar
+                        <div class="col-md-4 d-flex gap-2">
+                            <button id="btnFilterLocals" type="button" class="btn btn-primary" title="Filtrar">
+                                <i class="bi bi-funnel"></i>
+                            </button>
+                            <button id="btnClearLocalFilters" type="button" class="btn btn-secondary" title="Limpar filtros">
+                                <i class="bi bi-x-lg"></i>
                             </button>
                         </div>
                     </form>
@@ -167,8 +182,11 @@
                                         <option value="Inativo">Inativo</option>
                                     </select>
 
-                                    <label for="equipmentPhoto">Fotos do equipamento:</label>
+                                    <label id="textImage" for="equipmentPhoto">Foto do equipamento:</label>
                                     <input type="file" class="form-control mb-4" id="equipmentPhoto" name="photo" accept="image/*" capture="environment">
+                                    <div>
+                                        <img id="imageEquipment" style="width: 100%; height: 100%;"></img>
+                                    </div>
 
                                     <div class="d-flex p-2">
                                         <button type="button" id="btnSaveEquipament" class="btn btn-success">Salvar</button>

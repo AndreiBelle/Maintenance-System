@@ -17,6 +17,9 @@ const categoriesTable = document.getElementById("categoriesTable");
 const categoriesTotal = document.getElementById("categoriesTotal");
 const searchInput = document.getElementById("searchInput");
 const userInfo = document.getElementById("userInfo");
+const btnFilterCategories = document.getElementById("btnFilterCategories");
+const btnClearCategoryFilters = document.getElementById("btnClearCategoryFilters");
+const categorySearchForm = document.getElementById("categorySearchForm");
 
 const categoryName = document.getElementById("categoryName");
 const categoryDescription = document.getElementById("categoryDescription");
@@ -149,6 +152,17 @@ function dashboardRefresh(categoriesList) {
     console.log("Cadastro de categorias atualizado!");
 }
 
+function filterCategories() {
+    const term = searchInput.value.toLowerCase();
+
+    const result = allCategories.filter(category =>
+        category.name.toLowerCase().includes(term)
+        || category.description.toLowerCase().includes(term)
+    );
+
+    categoriesTableRender(result);
+}
+
 btnNewCategory.addEventListener("click", () => {
     delete btnSaveCategory.dataset.id;
     btnSaveCategory.textContent = "Salvar";
@@ -236,6 +250,7 @@ btnDeleteCategory.addEventListener("click", () => {
     showConfirm(
         "Excluir Categoria",
         "Tem certeza que deseja apagar esta categoria?",
+        "","Sim, Apagar!",
         async () => {
             try {
                 await deleteCategory(categoryId);
@@ -249,12 +264,14 @@ btnDeleteCategory.addEventListener("click", () => {
     );
 });
 
-searchInput.addEventListener("input", () => {
-    const term = searchInput.value.toLowerCase();
-    const result = allCategories.filter(category =>
-        category.name.toLowerCase().includes(term) ||
-        category.description.toLowerCase().includes(term)
-    );
+searchInput.addEventListener("input", filterCategories);
+btnFilterCategories.addEventListener("click", filterCategories);
 
-    categoriesTableRender(result);
+btnClearCategoryFilters.addEventListener("click", () => {
+    searchInput.value = "";
+    filterCategories();
+});
+
+categorySearchForm.addEventListener("submit", (event) => {
+    event.preventDefault();
 });

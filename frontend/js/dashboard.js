@@ -83,7 +83,7 @@ function equipamentsTableRender(data) {
         const row = document.createElement("tr");
         row.innerHTML = `
             <td>${equipment.name}</td>
-            <td>${equipment.local}</td>
+            <td>${equipment.local?.nameLocation || "Não informado"}</td>
             <td>${equipment.status}</td>
         `;
         equipamentsTable.appendChild(row);

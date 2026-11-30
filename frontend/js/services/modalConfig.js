@@ -2,9 +2,19 @@
  * Config de parâmetros para exibir o modal de confirmação
  * @param {string} title Título da confirmação
  * @param {string} message Mensagem para o usuário
+ * @param {string} type
+ * @param {string} option
  * @param {function} onConfirm Função executada se o usuário confirmar
  */
-function showConfirm(title, message, onConfirm) {
+function showConfirm(title, message, type = 'danger', option ,onConfirm) {
+
+    const config = {
+        danger: {op: 'danger'},
+        warning: {op: 'warning'}
+    }
+
+    const currentConfig = config[type] || config.danger;
+
     // Remove qualquer modal de confirmação anterior para evitar duplicidade
     const existingModal = document.getElementById('confirmModal');
     if (existingModal) {
@@ -23,7 +33,7 @@ function showConfirm(title, message, onConfirm) {
         <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmModalLabel" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content shadow">
-                    <div class="modal-header bg-danger text-white">
+                    <div class="modal-header bg-${currentConfig.op} text-white">
                         <h5 class="modal-title" id="confirmModalLabel">
                             <i class="bi bi-exclamation-triangle-fill me-2"></i>${title}
                         </h5>
@@ -34,7 +44,7 @@ function showConfirm(title, message, onConfirm) {
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                        <button type="button" class="id-btn-confirm btn btn-danger">Sim, apagar</button>
+                        <button type="button" class="id-btn-confirm btn btn-${currentConfig.op}">${option}</button>
                     </div>
                 </div>
             </div>

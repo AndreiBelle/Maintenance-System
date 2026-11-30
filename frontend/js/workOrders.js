@@ -18,6 +18,13 @@ const workOrdersTable = document.getElementById("workOrdersTable");
 const workOrdersTotal = document.getElementById("workOrdersTotal");
 const userInfo = document.getElementById("userInfo");
 const searchInput = document.getElementById("searchInput");
+const filterPriority = document.getElementById("filterPriority");
+const filterEquipment = document.getElementById("filterEquipment");
+const filterStatus = document.getElementById("filterStatus");
+const filterTechnician = document.getElementById("filterTechnician");
+const btnFilterWorkOrders = document.getElementById("btnFilterWorkOrders");
+const btnClearWorkOrderFilters = document.getElementById("btnClearWorkOrderFilters");
+const searchForm = document.getElementById("searchForm");
 
 const workOrderEquipment = document.getElementById("workOrderEquipment");
 const workOrderTechnician = document.getElementById("workOrderTechnician");
@@ -71,12 +78,18 @@ async function loadEquipments() {
 
         const equipments = await response.json();
         workOrderEquipment.innerHTML = '<option selected disabled value="">Selecione o equipamento...</option>';
+        filterEquipment.innerHTML = '<option value="">Todos os equipamentos</option>';
 
         equipments.forEach(equipment => {
             const option = document.createElement("option");
             option.value = equipment.id;
             option.textContent = `${equipment.name} - ${equipment.patrimony}`;
             workOrderEquipment.appendChild(option);
+
+            const filterOption = document.createElement("option");
+            filterOption.value = equipment.id;
+            filterOption.textContent = equipment.name;
+            filterEquipment.appendChild(filterOption);
         });
 
         const date = new Date()
@@ -107,12 +120,18 @@ async function loadTechnicians() {
 
         const technicians = await response.json();
         workOrderTechnician.innerHTML = '<option selected disabled value="">Selecione o técnico...</option>';
+        filterTechnician.innerHTML = '<option value="">Todos os técnicos</option>';
 
         technicians.forEach(technician => {
             const option = document.createElement("option");
             option.value = technician.id;
             option.textContent = `${technician.name} - ${technician.specialty}`;
             workOrderTechnician.appendChild(option);
+
+            const filterOption = document.createElement("option");
+            filterOption.value = technician.id;
+            filterOption.textContent = technician.name;
+            filterTechnician.appendChild(filterOption);
         });
     } catch (err) {
         console.error("Erro ao carregar técnicos: ", err);
@@ -252,7 +271,7 @@ function workOrdersTableRender(workOrdersList) {
                 <td>${formatDateBr(workOrder.startDate)}</td>
                 <td>${formatDateBr(workOrder.expectedDeliveryDate)}</td>
                 <td>${workOrder.status}</td>
-                <td>
+                <td class="text-nowrap">
                     <button class="btn btn-info btn-sm btnEdit" data-id="${workOrder.id}">Editar</button>
                     ${workOrder.status !== "Concluída"
                         ? `<button class="btn btn-success btn-sm btnComplete ms-2" data-id="${workOrder.id}">Concluir</button>`
@@ -264,7 +283,7 @@ function workOrdersTableRender(workOrdersList) {
         workOrdersTable.innerHTML = `<tr><td colspan="8" style="text-align: center;">Nenhuma ordem de serviço encontrada.</td></tr>`;
     }
 
-    dashboardRefresh(allWorkOrders);
+    dashboardRefresh(workOrdersList);
 }
 
 function dashboardRefresh(workOrdersList) {
@@ -327,6 +346,8 @@ workOrdersTable.addEventListener("click", async (event) => {
         showConfirm(
             "Concluir manutenção",
             "Deseja marcar esta ordem de serviço como concluída?",
+            "warning",
+            "Sim, concluir!",
             async () => {
                 try {
                     await updateWorkOrderStatus(workOrderId, "Concluída");
@@ -390,12 +411,46 @@ workOrderModalElement.addEventListener("click", async (event) => {
     }
 });
 
-searchInput.addEventListener("input", () => {
+function filterWorkOrders() {
     const term = searchInput.value.toLowerCase();
-    const result = allWorkOrders.filter(workOrder => (workOrder.equipment && workOrder.equipment.name.toLowerCase().includes(term)) ||
-        (workOrder.technician && workOrder.technician.name.toLowerCase().includes(term)) ||
-        workOrder.description.toLowerCase().includes(term) || workOrder.status.toLowerCase().includes(term)
-    );
+    const priority = filterPriority.value;
+    const equipmentId = filterEquipment.value;
+    const status = filterStatus.value;
+    const technicianId = filterTechnician.value;
+
+    const result = allWorkOrders.filter(workOrder => {
+        const matchesText = !term
+            || (workOrder.equipment && workOrder.equipment.name.toLowerCase().includes(term))
+            || (workOrder.technician && workOrder.technician.name.toLowerCase().includes(term))
+            || (workOrder.description && workOrder.description.toLowerCase().includes(term))
+            || (workOrder.status && workOrder.status.toLowerCase().includes(term));
+
+        return matchesText
+            && (!priority || workOrder.priority === priority)
+            && (!equipmentId || String(workOrder.equipmentId) === equipmentId)
+            && (!status || workOrder.status === status)
+            && (!technicianId || String(workOrder.technicianId) === technicianId);
+    });
 
     workOrdersTableRender(result);
+}
+
+searchInput.addEventListener("input", filterWorkOrders);
+filterPriority.addEventListener("change", filterWorkOrders);
+filterEquipment.addEventListener("change", filterWorkOrders);
+filterStatus.addEventListener("change", filterWorkOrders);
+filterTechnician.addEventListener("change", filterWorkOrders);
+btnFilterWorkOrders.addEventListener("click", filterWorkOrders);
+
+btnClearWorkOrderFilters.addEventListener("click", () => {
+    searchInput.value = "";
+    filterPriority.value = "";
+    filterEquipment.value = "";
+    filterStatus.value = "";
+    filterTechnician.value = "";
+    workOrdersTableRender(allWorkOrders);
+});
+
+searchForm.addEventListener("submit", (event) => {
+    event.preventDefault();
 });
