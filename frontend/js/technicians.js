@@ -25,7 +25,6 @@ const userInfo = document.querySelector('#userInfo');
 
 const searchInput = document.getElementById('searchInput');
 const filterTechnicianStatus = document.getElementById('filterTechnicianStatus');
-const btnFilterTechnicians = document.getElementById('btnFilterTechnicians');
 const btnClearTechnicianFilters = document.getElementById('btnClearTechnicianFilters');
 const technicianSearchForm = document.getElementById('technicianSearchForm');
 
@@ -273,7 +272,6 @@ btnDeleteTechnician.addEventListener('click', () => {
 
 searchInput.addEventListener('input', filterTechnicians);
 filterTechnicianStatus.addEventListener('change', filterTechnicians);
-btnFilterTechnicians.addEventListener('click', filterTechnicians);
 
 btnClearTechnicianFilters.addEventListener('click', () => {
     searchInput.value = '';

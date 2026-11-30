@@ -17,7 +17,6 @@ const categoriesTable = document.getElementById("categoriesTable");
 const categoriesTotal = document.getElementById("categoriesTotal");
 const searchInput = document.getElementById("searchInput");
 const userInfo = document.getElementById("userInfo");
-const btnFilterCategories = document.getElementById("btnFilterCategories");
 const btnClearCategoryFilters = document.getElementById("btnClearCategoryFilters");
 const categorySearchForm = document.getElementById("categorySearchForm");
 
@@ -265,7 +264,6 @@ btnDeleteCategory.addEventListener("click", () => {
 });
 
 searchInput.addEventListener("input", filterCategories);
-btnFilterCategories.addEventListener("click", filterCategories);
 
 btnClearCategoryFilters.addEventListener("click", () => {
     searchInput.value = "";

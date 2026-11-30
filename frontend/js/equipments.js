@@ -54,9 +54,7 @@ const localModalTitle = document.getElementById("localModalTitle");
 const searchInput = document.getElementById('searchInput');
 const searchLocals = document.getElementById('searchLocals');
 const filterEquipmentStatus = document.getElementById('filterEquipmentStatus');
-const btnFilterEquipments = document.getElementById('btnFilterEquipments');
 const btnClearEquipmentFilters = document.getElementById('btnClearEquipmentFilters');
-const btnFilterLocals = document.getElementById('btnFilterLocals');
 const btnClearLocalFilters = document.getElementById('btnClearLocalFilters');
 const equipmentSearchForm = document.getElementById('equipmentSearchForm');
 const localSearchForm = document.getElementById('localSearchForm');
@@ -759,7 +757,6 @@ equipmentAcquisitionDate.addEventListener('input', updateNextPreventiveDate);
 
 searchInput.addEventListener('input', filterEquipments);
 filterEquipmentStatus.addEventListener('change', filterEquipments);
-btnFilterEquipments.addEventListener('click', filterEquipments);
 
 btnClearEquipmentFilters.addEventListener('click', () => {
     searchInput.value = '';
@@ -772,7 +769,6 @@ equipmentSearchForm.addEventListener('submit', (event) => {
 });
 
 searchLocals.addEventListener('input', filterLocals);
-btnFilterLocals.addEventListener('click', filterLocals);
 
 btnClearLocalFilters.addEventListener('click', () => {
     searchLocals.value = '';

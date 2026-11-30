@@ -22,7 +22,6 @@ const filterPriority = document.getElementById("filterPriority");
 const filterEquipment = document.getElementById("filterEquipment");
 const filterStatus = document.getElementById("filterStatus");
 const filterTechnician = document.getElementById("filterTechnician");
-const btnFilterWorkOrders = document.getElementById("btnFilterWorkOrders");
 const btnClearWorkOrderFilters = document.getElementById("btnClearWorkOrderFilters");
 const searchForm = document.getElementById("searchForm");
 
@@ -302,6 +301,20 @@ btnNewWorkOrder.addEventListener("click", () => {
     workOrderStartDate.value = formatDateEn();
     workOrderExpectedDate.value = "";
     workOrderStatus.value = "Aberta";
+
+    const open = workOrderStatus.value === "Aberta";
+
+    const inputWork = [
+        workOrderEquipment,
+        workOrderTechnician,
+        workOrderDescription,
+        workOrderPriority,
+        workOrderStartDate,
+        workOrderExpectedDate,
+    ];
+
+    inputWork.forEach(input => input.disabled = !open);
+
     workOrderModal.show();
 });
 
@@ -440,7 +453,6 @@ filterPriority.addEventListener("change", filterWorkOrders);
 filterEquipment.addEventListener("change", filterWorkOrders);
 filterStatus.addEventListener("change", filterWorkOrders);
 filterTechnician.addEventListener("change", filterWorkOrders);
-btnFilterWorkOrders.addEventListener("click", filterWorkOrders);
 
 btnClearWorkOrderFilters.addEventListener("click", () => {
     searchInput.value = "";
