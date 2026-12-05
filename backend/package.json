@@ -4,7 +4,8 @@
   "description": "",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "create-admin": "node scripts/createInitialAdmin.js"
   },
   "keywords": [],
   "author": "Andrei Marcos Bellé",

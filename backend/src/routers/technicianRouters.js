@@ -8,11 +8,14 @@ const {
     getTechnicianById
 } = require("../controllers/technicianController");
 const { authenticateToken } = require("../middlewares/authenticateToken");
+const { authorizeRoles } = require("../middlewares/authorizeRoles");
 
-router.get('/', authenticateToken, getAllTechnicians);
-router.post('/', authenticateToken, createTechnician);
-router.delete('/:id', authenticateToken, deleteTechnician);
-router.put('/:id', authenticateToken, editTechnician);
-router.get('/:id', authenticateToken, getTechnicianById);
+router.use(authenticateToken);
+
+router.get('/', getAllTechnicians);
+router.post('/', authorizeRoles("admin", "editor"), createTechnician);
+router.delete('/:id', authorizeRoles("admin", "editor"), deleteTechnician);
+router.put('/:id', authorizeRoles("admin", "editor"), editTechnician);
+router.get('/:id', getTechnicianById);
 
 module.exports = router;

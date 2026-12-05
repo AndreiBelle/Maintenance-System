@@ -1,9 +1,11 @@
 const { firebaseAdminAuth } = require('../firebaseAdmin');
 
+const VALID_ROLES = ["admin", "editor", "viewer"];
+
 async function authenticateToken(req, res, next) {
     const authorization = req.headers.authorization;
 
-    if(!authorization || !authorization.startsWith("Bearer")){
+    if(!authorization || !authorization.startsWith("Bearer ")){
         return res.status(401).json({
             message: "Autenticação necessária."
         });
@@ -12,11 +14,12 @@ async function authenticateToken(req, res, next) {
     const idToken = authorization.slice("Bearer ".length);
 
     try{
-        const decodeToken = await firebaseAdminAuth.verifyIdToken(idToken);
+        const decodeToken = await firebaseAdminAuth.verifyIdToken(idToken, true);
 
         req.user = {
             uid: decodeToken.uid,
-            email: decodeToken.email
+            email: decodeToken.email,
+            role: VALID_ROLES.includes(decodeToken.role) ? decodeToken.role : "viewer"
         };
 
         next();

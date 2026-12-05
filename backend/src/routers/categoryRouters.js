@@ -2,11 +2,14 @@ const express = require('express');
 const router = express.Router();
 const { getAllCategories, createCategory, deleteCategory, editCategory, getCategoryById } = require("../controllers/categoryController");
 const { authenticateToken } = require("../middlewares/authenticateToken");
+const { authorizeRoles } = require("../middlewares/authorizeRoles");
 
-router.get('/', authenticateToken, getAllCategories);
-router.post('/', authenticateToken, createCategory);
-router.delete('/:id', authenticateToken, deleteCategory);
-router.put('/:id', authenticateToken, editCategory);
-router.get('/:id', authenticateToken, getCategoryById);
+router.use(authenticateToken);
+
+router.get('/', getAllCategories);
+router.post('/', authorizeRoles("admin", "editor"), createCategory);
+router.delete('/:id', authorizeRoles("admin", "editor"), deleteCategory);
+router.put('/:id', authorizeRoles("admin", "editor"), editCategory);
+router.get('/:id', getCategoryById);
 
 module.exports = router;
