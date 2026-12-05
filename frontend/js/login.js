@@ -1,49 +1,60 @@
 import { auth } from "./services/firebase.js";
-import { signInWithEmailAndPassword, sendPasswordResetEmail, createUserWithEmailAndPassword } from 'https://www.gstatic.com/firebasejs/12.11.0/firebase-auth.js';
+import { signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-auth.js";
 
 
-const loginForm = document.querySelector('#loginForm');
-const emailInput = document.querySelector('#email');
-const passwordInput = document.querySelector('#password');
-const feedback = document.querySelector('#feedback');
-const registerButton = document.querySelector('#registerButton');
-const resetPassword = document.querySelector('#resetPasswordButton');
+const loginForm = document.querySelector("#loginForm");
+const emailInput = document.querySelector("#email");
+const passwordInput = document.querySelector("#password");
 
-loginForm.addEventListener('submit', async (event) => {
-    event.preventDefault();
+loginForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
 
-    const email = emailInput.value.trim();
-    const password = passwordInput.value;
+  const email = emailInput.value.trim();
+  const password = passwordInput.value;
 
 
-    try {
-        await signInWithEmailAndPassword(auth, email, password)
-        window.location.href = "./pages/dashboard.html"
-    } catch (err) {
-        console.error("Ocorreu um problema ao validar: ", err)
-    }
-});
+  if (!email || !password) {
+    showNotify("Preencha e-mail e senha.", "warning");
+    return;
+  }
 
-registerButton.addEventListener('click', () => {
+  try {
 
-    window.location.href = "./pages/auth/register.html" 
-
-});
-
-// resetPassword.addEventListener('click', async (event) => {
-//     const email = emailInput.value.trim();
-
-//     if (!email) {
-//         feedback.textContent = "Necessário colocar e-mail para resetar a senha";
-//         return
-//     }
-
-//     try {
-//         await sendPasswordResetEmail(auth, email)
-//         feedback.textContent = "E-mail enviado!";
-//     } catch (err) {
-//         console.log("Ocorreu um problema ao validar: ", err)
-//         feedback.textContent = "Não foi possível realizar o envio, tente novamente mais tarde!";
-//     }
+    await signInWithEmailAndPassword(auth, email, password);
+    localStorage.setItem('login', "1")
     
-// })
+    window.location.href = "./pages/dashboard.html";
+  } catch (err) {
+
+    const errorCode = err.code;
+
+
+    switch (errorCode) {
+      case "auth/invalid-credential":
+      case "auth/wrong-password":
+      case "auth/user-not-found":
+
+        showNotify("E-mail ou senha inválidos.", "danger");
+        break;
+
+      case "auth/too-many-requests":
+        showNotify("Muitas tentativas. Tente novamente mais tarde.", "danger");
+        break;
+
+      case "auth/network-request-failed":
+        showNotify("Falha de conexão com a internet.", "danger");
+        break;
+
+      default:
+        if(errorCode === "auth/user-disabled") {
+            showNotify("Não foi possível validar o login, tente novamente mais tarde ou contate o suporte.", "danger")
+            break;
+        }
+        showNotify("Erro ao fazer login: "+ errorCode ?? "desconhecido", "danger");
+        break;
+    }
+
+
+    console.error("Detalhes do erro de autenticação:", err);
+  }
+});

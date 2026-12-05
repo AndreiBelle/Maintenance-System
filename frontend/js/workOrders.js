@@ -1,6 +1,7 @@
 import { signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/12.11.0/firebase-auth.js';
 import { auth } from './services/firebase.js';
 import { verifyTokenAndUser } from './services/authService.js';
+import { getUserRole, applyRoleToPage } from './services/roleService.js';
 
 const endPoint = 'http://localhost:3000/work-orders';
 const equipmentsEndPoint = 'http://localhost:3000/equipments';
@@ -42,6 +43,7 @@ onAuthStateChanged(auth, async (user) => {
     }
 
     userInfo.textContent = `Bem vindo! ${user.email}`;
+    applyRoleToPage(await getUserRole(user));
     await loadEquipments();
     await loadTechnicians();
     await loadWorkOrders();
@@ -271,9 +273,9 @@ function workOrdersTableRender(workOrdersList) {
                 <td>${formatDateBr(workOrder.expectedDeliveryDate)}</td>
                 <td>${workOrder.status}</td>
                 <td class="text-nowrap">
-                    <button class="btn btn-info btn-sm btnEdit" data-id="${workOrder.id}">Editar</button>
+                    <button class="btn btn-info btn-sm btnEdit" data-role-write data-id="${workOrder.id}">Editar</button>
                     ${workOrder.status !== "Concluída"
-                        ? `<button class="btn btn-success btn-sm btnComplete ms-2" data-id="${workOrder.id}">Concluir</button>`
+                        ? `<button class="btn btn-success btn-sm btnComplete ms-2" data-role-write data-id="${workOrder.id}">Concluir</button>`
                         : ""}
                 </td>`;
             workOrdersTable.appendChild(row);

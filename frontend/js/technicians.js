@@ -1,6 +1,7 @@
 import { signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/12.11.0/firebase-auth.js';
 import { auth } from './services/firebase.js';
 import { verifyTokenAndUser } from './services/authService.js';
+import { getUserRole, applyRoleToPage } from './services/roleService.js';
 
 const endPoint = 'http://localhost:3000/technicians';
 
@@ -30,13 +31,14 @@ const technicianSearchForm = document.getElementById('technicianSearchForm');
 
 let allTechnicians = [];
 
-onAuthStateChanged(auth, (user) => {
+onAuthStateChanged(auth, async (user) => {
     if (!user) {
         window.location.href = '../../login.html';
         return;
     }
 
     userInfo.textContent = `Bem vindo! ${user.email}`;
+    applyRoleToPage(await getUserRole(user));
     loadTechnicians();
 });
 
@@ -84,7 +86,7 @@ function renderTechnicians(technicians) {
             row.innerHTML = `<td>${technician.name}</td>
             <td>${technician.specialty}</td>
             <td>${technician.status}</td>
-            <td> <button class="btn btn-info btnEdit" data-id="${technician.id}">Editar</button>
+            <td> <button class="btn btn-info btnEdit" data-role-write data-id="${technician.id}">Editar</button>
             </td>  
             `
             techniciansTable.appendChild(row);

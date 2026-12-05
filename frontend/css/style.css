@@ -4,3 +4,11 @@
     --text-color-ms: #212529;
     --sidebar-widht: 250px; 
 }
+
+body[data-user-role="viewer"] [data-role-write] {
+    display: none !important;
+}
+
+body:not([data-user-role]) [data-role-write] {
+    display: none !important;
+}

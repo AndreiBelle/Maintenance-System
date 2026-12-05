@@ -1,6 +1,7 @@
 import { signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/12.11.0/firebase-auth.js';
 import { auth } from './services/firebase.js';
 import { verifyTokenAndUser } from './services/authService.js';
+import { getUserRole, applyRoleToPage } from './services/roleService.js';
 
 const endPoint = 'http://localhost:3000/categories';
 
@@ -33,6 +34,7 @@ onAuthStateChanged(auth, async (user) => {
     }
 
     userInfo.textContent = `Bem vindo! ${user.email}`;
+    applyRoleToPage(await getUserRole(user));
     await loadCategories();
 });
 
@@ -136,7 +138,7 @@ function categoriesTableRender(categoriesList) {
             row.innerHTML = `<td>${category.name}</td>
                 <td>${category.description}</td>
                 <td>${category.preventivePeriodicity} dias</td>
-                <td><button class="btn btn-info btnEdit" data-id="${category.id}">Editar</button></td>`;
+                <td><button class="btn btn-info btnEdit" data-role-write data-id="${category.id}">Editar</button></td>`;
             categoriesTable.appendChild(row);
         });
     } else {

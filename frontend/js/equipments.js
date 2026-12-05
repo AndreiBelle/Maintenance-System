@@ -2,6 +2,7 @@ import { signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/
 import { auth } from './services/firebase.js';
 import { verifyTokenAndUser } from './services/authService.js'
 import { buscarCep } from './services/viaCep.js';
+import { getUserRole, applyRoleToPage } from './services/roleService.js';
 
 const endPoint = 'http://localhost:3000/equipments';
 const localsEndPoint = 'http://localhost:3000/locals';
@@ -70,6 +71,7 @@ onAuthStateChanged(auth, async (user) => {
     }
 
     userInfo.textContent = `Bem vindo! ${user.email}`;
+    applyRoleToPage(await getUserRole(user));
     await loadEquipments();
     await loadLocals();
     await loadCategories();
@@ -398,7 +400,7 @@ function equipamentsTableRender(equipmentsList) {
             <td>${equipment.patrimony}</td>
             <td>${equipment.local?.nameLocation || "Não informado"}</td>
             <td>${status}</td>
-            <td> <button class="btn btn-info btnEdit" data-id="${equipment.id}">Editar</button>
+            <td> <button class="btn btn-info btnEdit" data-role-write data-id="${equipment.id}">Editar</button>
             </td>  
             `
             equipamentsTable.appendChild(row);
@@ -420,7 +422,7 @@ function localtabelRender(localsList) {
             row.innerHTML = `<td>${locals.nameLocation}</td>
             <td>${locals.city} - ${locals.state}</td>
             <td>${locals.sector}</td>
-            <td> <button class="btn btn-info btnEdit" data-id="${locals.id}">Editar</button>
+            <td> <button class="btn btn-info btnEdit" data-role-write data-id="${locals.id}">Editar</button>
             </td>  
             `
             localTable.appendChild(row);

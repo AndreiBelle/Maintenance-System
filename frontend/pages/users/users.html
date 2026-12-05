@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuários - Sistema de Manutenção</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/dashboard.css">
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="icon" type="image/png" href="../../documents/image/ico.png">
+</head>
+<body class="bg-light">
+    <div class="container-fluid">
+        <div class="row bg-dark text-white p-3 d-md-none align-items-center">
+            <div class="col-9">
+                <span>Sistema de Manutenção</span>
+            </div>
+            <div class="col-3 text-end">
+                <button class="btn btn-outline-light" type="button" data-bs-toggle="offcanvas"
+                    data-bs-target="#menuLateral" aria-controls="menuLateral">
+                    ☰ Menu
+                </button>
+            </div>
+        </div>
+
+        <div class="row">
+            <aside id="menuLateral" class="col-md-3 col-lg-2 bg-dark text-white min-vh-100
+                offcanvas-md offcanvas-start" tabindex="-1">
+                <div class="offcanvas-header d-md-none">
+                    <h5 class="offcanvas-title text-white">Menu</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+                        data-bs-target="#menuLateral" aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body d-flex flex-column mt-3">
+                    <strong id="userInfo" class="text-center"></strong>
+                    <nav class="nav flex-column">
+                        <a class="btn btn-outline-black text-white mt-2 text-decoration-none active btn btn-link" href="../dashboard.html">Dashboard</a>
+                        <a class="btn btn-outline-black text-white mt-2 text-decoration-none active btn btn-link" href="../equipments/equipments.html">Equipamento</a>
+                        <a class="btn btn-outline-black text-white mt-2 text-decoration-none active btn btn-link" href="../categories/categories.html">Categorias</a>
+                        <a class="btn btn-outline-black text-white mt-2 text-decoration-none active btn btn-link" href="../technicians/technicians.html">Técnicos</a>
+                        <a class="btn btn-outline-black text-white mt-2 text-decoration-none active btn btn-link" href="../work-orders/work-orders.html">Ordens de Serviço</a>
+                        <a class="btn btn-outline-black text-white mt-2 text-decoration-none btn btn-link d-none" data-role-admin href="#">Usuários</a>
+                    </nav>
+                    <div class="d-flex mt-auto mt-lg-5">
+                        <button id="logoutButton" type="button" class="w-100 btn btn-outline-danger">Sair</button>
+                    </div>
+                </div>
+            </aside>
+            
+            <main class="col-md-9 col-lg-10 p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h1 class="h3 mb-0">Usuários e permissões</h1>
+                    <a class="btn btn-primary d-none" data-role-admin href="../auth/register.html">Cadastrar usuário</a>
+                </div>
+                <div id="usersContent" class="d-none">
+                    <div class="alert alert-info" role="note">
+                        Após alterar um perfil, o usuário afetado precisa entrar novamente para aplicar a nova permissão.
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover align-middle">
+                            <thead>
+                                <tr>
+                                    <th>E-mail</th>
+                                    <th>Nome</th>
+                                    <th>Perfil atual</th>
+                                    <th>Novo perfil</th>
+                                    <th>Status</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <footer class="d-flex align-items-center justify-content-center bg-dark text-white">
+        <small>2026 Sistema de Controle e Manutenção de Equipamentos ADS2026-2</small>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script type="module" src="../../js/services/configToast.js"></script>
+    <script type="module" src="../../js/users.js"></script>
+</body>
+</html>

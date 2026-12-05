@@ -1,6 +1,7 @@
 import { signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/12.11.0/firebase-auth.js';
 import { auth } from "./services/firebase.js";
 import { verifyTokenAndUser } from "./services/authService.js";
+import { getUserRole, applyRoleToPage } from "./services/roleService.js";
 
 const endPoint = 'http://localhost:3000/equipments';
 
@@ -23,7 +24,12 @@ onAuthStateChanged(auth, async (user) => {
     }
 
     userInfo.textContent = `Bem vindo! ${user.email}`;
-    await loadAndInitializeData(); 
+    applyRoleToPage(await getUserRole(user));
+    await loadAndInitializeData();
+    if(localStorage.getItem("login")) {
+        showNotify("Login realizado com sucesso!", "succsess");
+        localStorage.removeItem("login");
+    }
 });
 
 logoutButton.addEventListener('click', async () => {

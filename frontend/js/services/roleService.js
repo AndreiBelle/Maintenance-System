@@ -1,0 +1,28 @@
+const VALID_ROLES = ["admin", "editor", "viewer"];
+
+export async function getUserRole(user) {
+    const tokenResult = await user.getIdTokenResult();
+    const role = tokenResult.claims.role;
+    return VALID_ROLES.includes(role) ? role : "viewer";
+}
+
+export function getRoleLabel(role) {
+    const labels = {
+        admin: "Administrador",
+        editor: "Editor",
+        viewer: "Visualizador"
+    };
+    return labels[role] || labels.viewer;
+}
+
+export function applyRoleToPage(role) {
+    const currentRole = VALID_ROLES.includes(role) ? role : "viewer";
+    document.body.dataset.userRole = currentRole;
+    document.querySelectorAll("[data-role-admin]").forEach(element => {
+        element.classList.toggle("d-none", currentRole !== "admin");
+    });
+}
+
+export function isAdmin(role) {
+    return role === "admin";
+}

@@ -8,7 +8,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../../css/dashboard.css">
     <link rel="stylesheet" href="../../css/equipment.css">
-    
+    <link rel="icon" type="image/png" href="../../documents/image/ico.png">
 </head>
 <body class="bg-light">
 
@@ -42,6 +42,7 @@
                         <a class="btn btn-outline-black text-white mt-2 text-decoration-none active btn btn-link" href="../categories/categories.html">Categorias</a>
                         <a class="btn btn-outline-black text-white mt-2 text-decoration-none active btn btn-link" href="../technicians/technicians.html">Tecnicos</a>
                         <a class="btn btn-outline-black text-white mt-2 text-decoration-none active btn btn-link" href="../work-orders/work-orders.html">Ordens de Serviço</a>
+                        <a class="btn btn-outline-black text-white mt-2 text-decoration-none btn btn-link d-none" data-role-admin href="../users/users.html">Usuários</a>
                     </nav>
                     <div class="d-flex mt-auto mt-lg-5">
                         <button id="logoutButton" type="button" class="w-100 btn btn-outline-danger">Sair</button>
@@ -81,8 +82,8 @@
                         </div>
                     </div>
                     <div class="col-12 col-md-8 d-flex flex-column gap-2 Divbuttons">
-                        <button id="btnNewEquipament" class="buttons">Novo Equipamento</button>
-                        <button id="btnNewLocal" class="buttons">Novo Local</button>
+                        <button id="btnNewEquipament" class="buttons" data-role-write>Novo Equipamento</button>
+                        <button id="btnNewLocal" class="buttons" data-role-write>Novo Local</button>
                     </div>
                 </div>
                 <div class="row">
@@ -186,8 +187,8 @@
                                     </div>
 
                                     <div class="d-flex p-2">
-                                        <button type="button" id="btnSaveEquipament" class="btn btn-success">Salvar</button>
-                                        <button type="button" id="btnDeleteEquipament" class="ms-auto d-none btn btn-outline-danger">Excluir</button>
+                                        <button type="button" id="btnSaveEquipament" class="btn btn-success" data-role-write>Salvar</button>
+                                        <button type="button" id="btnDeleteEquipament" class="ms-auto d-none btn btn-outline-danger" data-role-write>Excluir</button>
                                     </div>
                                 </form>
                             </div>
@@ -216,8 +217,8 @@
                                 <label for="localSector">Setor *</label>
                                 <input type="text" id="localSector" name="localSector" class="form-control mb-4" placeholder="Setor que o equipamento se encontra">
                                 <div class="d-flex p-2">
-                                    <button type="button" id="btnSaveLocal" class="btn btn-success">Salvar Local</button>
-                                    <button type="button" id="btnDeleteLocal" class="ms-auto d-none btn btn-outline-danger">Excluir</button>
+                                    <button type="button" id="btnSaveLocal" class="btn btn-success" data-role-write>Salvar Local</button>
+                                    <button type="button" id="btnDeleteLocal" class="ms-auto d-none btn btn-outline-danger" data-role-write>Excluir</button>
                                 </div>
                             </div>
                         </div>

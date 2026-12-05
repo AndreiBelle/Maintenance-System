@@ -8,6 +8,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../../css/dashboard.css">
     <link rel="stylesheet" href="../../css/equipment.css">
+    <link rel="icon" type="image/png" href="../../documents/image/ico.png">
 </head>
 <body class="bg-light">
     <div class="container-fluid">
@@ -31,6 +32,7 @@
                         <a class="btn btn-outline-black text-white mt-2 text-decoration-none active btn btn-link" href="#">Categorias</a>
                         <a class="btn btn-outline-black text-white mt-2 text-decoration-none btn btn-link" href="../technicians/technicians.html">Técnicos</a>
                         <a class="btn btn-outline-black text-white mt-2 text-decoration-none btn btn-link" href="../work-orders/work-orders.html">Ordens de Serviço</a>
+                        <a class="btn btn-outline-black text-white mt-2 text-decoration-none btn btn-link d-none" data-role-admin href="../users/users.html">Usuários</a>
                     </nav>
                     <div class="d-flex mt-auto mt-lg-5">
                         <button id="logoutButton" type="button" class="w-100 btn btn-outline-danger">Sair</button>
@@ -59,7 +61,7 @@
                         </div>
                     </div>
                     <div class="col-12 col-md-8 d-flex flex-column gap-2 Divbuttons">
-                        <button id="btnNewCategory" type="button" class="buttons">Nova Categoria</button>
+                        <button id="btnNewCategory" type="button" class="buttons" data-role-write>Nova Categoria</button>
                     </div>
                 </div>
                 <div class="row">
@@ -96,8 +98,8 @@
                                 </div>
                                 <small class="text-muted d-block mb-4">Exemplo: 180 dias (a cada 6 meses).</small>
                                 <div class="d-flex p-2">
-                                    <button type="button" id="btnSaveCategory" class="btn btn-success">Salvar</button>
-                                    <button type="button" id="btnDeleteCategory" class="ms-auto d-none btn btn-outline-danger">Excluir</button>
+                                    <button type="button" id="btnSaveCategory" class="btn btn-success" data-role-write>Salvar</button>
+                                    <button type="button" id="btnDeleteCategory" class="ms-auto d-none btn btn-outline-danger" data-role-write>Excluir</button>
                                 </div>
                             </div>
                         </div>
