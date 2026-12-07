@@ -1,12 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const {
-    getAllTechnicians,
-    createTechnician,
-    deleteTechnician,
-    editTechnician,
-    getTechnicianById
-} = require("../controllers/technicianController");
+const { getAllTechnicians, createTechnician, deleteTechnician, editTechnician, getTechnicianById } = require("../controllers/technicianController");
 const { authenticateToken } = require("../middlewares/authenticateToken");
 const { authorizeRoles } = require("../middlewares/authorizeRoles");
 
