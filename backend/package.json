@@ -5,7 +5,7 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "prisma:generate": "prisma generate",
+    "prisma:generate":"prisma generate",
     "prisma:status": "prisma migrate status"
   },
   "keywords": [],
@@ -13,15 +13,17 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "@prisma/client": "6.19.3",
+    "22": "^0.0.0",
+    "@prisma/client": "^6.19.3",
     "@supabase/supabase-js": "^2.119.2",
+    "cor": "^0.0.0",
     "cors": "^2.8.6",
     "dotenv": "^18.0.5",
     "express": "^5.2.1",
     "firebase-admin": "^14.5.0",
     "jwks-rsa": "^3.1.0",
     "multer": "^2.5.0",
-    "prisma": "6.19.3",
+    "prisma": "^6.19.3",
     "ws": "^8.23.1"
   }
 }
