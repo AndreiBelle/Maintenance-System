@@ -4,7 +4,9 @@
   "description": "",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "prisma:generate":"prisma generate",
+    "prisma:status": "prisma migarte status"
   },
   "keywords": [],
   "author": "Andrei Marcos Bellé",
