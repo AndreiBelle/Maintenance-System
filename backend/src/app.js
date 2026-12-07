@@ -8,7 +8,7 @@ const cors = require('cors');
 const app = express();
 
 // Ativa o CORS globalmente para que qualquer requisição externa permitida possa conversar com a API.
-app.use(cors());
+app.use(cors({origin: 'https://maintenance-system-89786.web.app/'}));
 
 // Faz a API entender dados enviados no formato JSON dentro do corpo (body) das requisições.
 app.use(express.json());
