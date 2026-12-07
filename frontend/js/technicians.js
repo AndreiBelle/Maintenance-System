@@ -3,7 +3,7 @@ import { auth } from './services/firebase.js';
 import { verifyTokenAndUser } from './services/authService.js';
 import { getUserRole, applyRoleToPage } from './services/roleService.js';
 
-const endPoint = 'http://localhost:3000/technicians';
+const endPoint = 'https://maintenance-system-repw.onrender.com/technicians';
 
 const modalElement = document.querySelector('#technicianModal');
 const modal = new bootstrap.Modal(modalElement);

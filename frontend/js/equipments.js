@@ -4,9 +4,9 @@ import { verifyTokenAndUser } from './services/authService.js'
 import { buscarCep } from './services/viaCep.js';
 import { getUserRole, applyRoleToPage } from './services/roleService.js';
 
-const endPoint = 'http://localhost:3000/equipments';
-const localsEndPoint = 'http://localhost:3000/locals';
-const categoriesEndPoint = 'http://localhost:3000/categories';
+const endPoint = 'https://maintenance-system-repw.onrender.com/equipments';
+const localsEndPoint = 'https://maintenance-system-repw.onrender.com/locals';
+const categoriesEndPoint = 'https://maintenance-system-repw.onrender.com/categories';
 
 const modalEquipment = document.getElementById("equipamentModel");
 const modal = new bootstrap.Modal(modalEquipment, {focus: false});

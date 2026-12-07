@@ -2,7 +2,7 @@ import { signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/
 import { auth } from "./services/firebase.js";
 import { getUserRole, getRoleLabel, applyRoleToPage, isAdmin } from "./services/roleService.js";
 
-const endPoint = "http://localhost:3000";
+const endPoint = "https://maintenance-system-repw.onrender.com";
 const logoutButton = document.getElementById("logoutButton");
 const userInfo = document.getElementById("userInfo");
 const usersTable = document.getElementById("usersTable");

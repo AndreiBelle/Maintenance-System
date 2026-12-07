@@ -3,9 +3,9 @@ import { auth } from './services/firebase.js';
 import { verifyTokenAndUser } from './services/authService.js';
 import { getUserRole, applyRoleToPage } from './services/roleService.js';
 
-const endPoint = 'http://localhost:3000/work-orders';
-const equipmentsEndPoint = 'http://localhost:3000/equipments';
-const techniciansEndPoint = 'http://localhost:3000/technicians';
+const endPoint = 'https://maintenance-system-repw.onrender.com/work-orders';
+const equipmentsEndPoint = 'https://maintenance-system-repw.onrender.com/equipments';
+const techniciansEndPoint = 'https://maintenance-system-repw.onrender.com/technicians';
 
 const workOrderModalElement = document.getElementById("workOrderModal");
 const workOrderModal = new bootstrap.Modal(workOrderModalElement);

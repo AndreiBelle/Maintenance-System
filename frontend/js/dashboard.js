@@ -3,7 +3,7 @@ import { auth } from "./services/firebase.js";
 import { verifyTokenAndUser } from "./services/authService.js";
 import { getUserRole, applyRoleToPage } from "./services/roleService.js";
 
-const endPoint = 'http://localhost:3000/equipments';
+const endPoint = 'https://maintenance-system-repw.onrender.com/equipments';
 
 const activeTotal = document.querySelector("#activesTotal");
 const preventiveTotal = document.querySelector("#preventiveTotal");
