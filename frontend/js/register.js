@@ -54,7 +54,7 @@ registerForm.addEventListener('submit', async (event) => {
 
     try {
         const idToken = await adminUser.getIdToken();
-        const response = await fetch("http://localhost:3000/users", {
+        const response = await fetch("https://maintenance-system-repw.onrender.com/users", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",

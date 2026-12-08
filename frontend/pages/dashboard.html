@@ -10,15 +10,20 @@
     <link rel="stylesheet" href="../css/forms.css">
     <link rel="icon" type="image/png" href="../documents/image/ico.png">
 </head>
+<!-- Início do corpo da página com fundo claro (`bg-light`) do Bootstrap. -->
 <body class="bg-light">
 
+    <!-- Contêiner principal de largura fluida que ocupa toda a largura da tela. -->
     <div class="container-fluid">
 
+        <!-- Barra superior exibida apenas em telas pequenas (`d-md-none`), com título e botão de menu. -->
         <div class="row bg-dark text-white p-3 d-md-none align-items-center">
             <div class="col-9">
                 <span class="">Sistema de Manutenção</span>
             </div>
+            <!-- Coluna à direita alinhada ao final para o botão do menu. -->
             <div class="col-3 text-end">
+                <!-- Botão que abre/fecha o menu lateral retrátil (`offcanvas`) identificado por `#menuLateral`. -->
                 <button class="btn btn-outline-light" type="button" data-bs-toggle="offcanvas" 
                 data-bs-target="#menuLateral" aria-controls="menuLateral">
                     ☰ Menu
@@ -26,96 +31,156 @@
             </div>
         </div>
 
+        <!-- Linha principal que divide a tela entre menu lateral (`aside`) e conteúdo (`main`). -->
         <div class="row">
+            <!-- Barra lateral escura (`bg-dark`) que vira menu retrátil no mobile e coluna fixa a partir de `md`. -->
             <aside id="menuLateral" class="col-md-3 col-lg-2 bg-dark text-white min-vh-100
             offcanvas-md offcanvas-start" tabindex="-1">
             
+                <!-- Cabeçalho do menu retrátil visível apenas em telas menores que `md`. -->
                 <div class="offcanvas-header d-md-none">
+                    <!-- Título do menu lateral no modo mobile. -->
                     <h5 class="offcanvas-title text-white">Menu</h5>
+                    <!-- Botão `X` para fechar o menu retrátil `#menuLateral`. -->
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#menuLateral" aria-label="Close"></button>
                 </div>
 
+                <!-- Corpo do menu lateral organizado em coluna flexível. -->
                 <div class="offcanvas-body d-flex flex-column mt-3">
+                    <!-- Espaço preenchido via JavaScript com informações do usuário logado. -->
                     <strong id="userInfo" class="text-center mt-3"></strong>
+                    <!-- Navegação principal com links para as páginas do sistema. -->
                     <nav class="nav flex-column">
+                        <!-- Link para a página atual (Dashboard). -->
                         <a class="btn btn-outline-black text-white mt-2 text-decoration-none active btn btn-link" href="#">Dashboard</a>
+                        <!-- Link para a tela de gerenciamento de equipamentos. -->
                         <a class="btn btn-outline-black text-white mt-2 text-decoration-none active btn btn-link" href="../pages/equipments/equipments.html">Equipamento</a>
+                        <!-- Link para a tela de categorias de equipamentos. -->
                         <a class="btn btn-outline-black text-white mt-2 text-decoration-none active btn btn-link" href="../pages/categories/categories.html">Categorias</a>
+                        <!-- Link para a tela de cadastro e consulta de técnicos. -->
                         <a class="btn btn-outline-black text-white mt-2 text-decoration-none active btn btn-link" href="../pages/technicians/technicians.html">Tecnicos</a>
+                        <!-- Link para a tela de ordens de serviço. -->
                         <a class="btn btn-outline-black text-white mt-2 text-decoration-none active btn btn-link" href="../pages/work-orders/work-orders.html">Ordens de Serviço</a>
+                        <!-- Link restrito a administradores (`data-role-admin`), oculto por padrão via `d-none`. -->
                         <a class="btn btn-outline-black text-white mt-2 text-decoration-none btn btn-link d-none" data-role-admin href="../pages/users/users.html">Usuários</a>
                     </nav>
+                    <!-- Área inferior do menu reservada para o botão de sair/encerrar sessão. -->
                     <div class="d-flex mt-auto mt-lg-5">
+                        <!-- Botão de logout controlado pelo JavaScript. -->
                         <button id="logoutButton" type="button" class="w-100 btn btn-outline-danger">Sair</button>
                     </div>
                     
                 </div>
             </aside>
+            <!-- Área de conteúdo principal ao lado do menu lateral. -->
             <main class="col-md-9 col-lg-10 p-4">
+                <!-- Título principal centralizado do dashboard. -->
                 <h1 class="d-flex align-items-center justify-content-center mb-3">Dashboard</h1>
+                <!-- Formulário de busca rápida para filtrar equipamentos. -->
                 <form class="row g-3 mb-4">
+                    <!-- Campo de texto para digitar o termo de pesquisa. -->
                     <div class="col-md-8">
+                        <!-- Input de busca de equipamentos. -->
                         <input id="searchInput" type="text" class="form-control" placeholder="Pesquisar equipamento">
                     </div>
+                    <!-- Coluna do botão de enviar a pesquisa. -->
                     <div class="col-md-4">
+                        <!-- Botão principal para acionar a pesquisa. -->
                         <button class="btn btn-primary w-100">
                             Pesquisar
                         </button>
                     </div>
                 </form>
 
+                <!-- Grade com 4 cartões de indicadores (KPIs) sobre equipamentos e manutenções. -->
                 <div class="row g-4 mb-4">
+                    <!-- Card 1: total de equipamentos ativos. -->
                     <div class="col-6 col-md-3">
+                        <!-- Cartão com leve sombra (`shadow-sm`). -->
                         <div class="card shadow-sm">
+                            <!-- Corpo interno do cartão. -->
                             <div class="card-body">
+                                <!-- Rótulo do indicador. -->
                                 <h6>Equipamentos Ativos</h6>
+                                <!-- Valor numérico preenchido dinamicamente pelo script (`#activesTotal`). -->
                                 <h2 id="activesTotal"></h2>
                             </div>
                         </div>
                     </div>
+                    <!-- Card 2: quantidade de manutenções preventivas. -->
                     <div class="col-6 col-md-3">
+                        <!-- Cartão com leve sombra (`shadow-sm`). -->
                         <div class="card shadow-sm">
+                            <!-- Corpo interno do cartão. -->
                             <div class="card-body">
+                                <!-- Rótulo do indicador. -->
                                 <h6>Manutenção Preventiva</h6>
+                                <!-- Valor numérico preenchido dinamicamente pelo script (`#preventiveTotal`). -->
                                 <h2 id="preventiveTotal"></h2>
                             </div>
                         </div>
                     </div>
+                    <!-- Card 3: quantidade de manutenções corretivas. -->
                     <div class="col-6 col-md-3">
+                        <!-- Cartão com leve sombra (`shadow-sm`). -->
                         <div class="card shadow-sm">
+                            <!-- Corpo interno do cartão. -->
                             <div class="card-body">
+                                <!-- Rótulo do indicador. -->
                                 <h6>Manutenção Corretiva</h6>
+                                <!-- Valor numérico preenchido dinamicamente pelo script (`#corretiveTotal`). -->
                                 <h2 id="corretiveTotal"></h2>
                             </div>
                         </div>
                     </div>
+                    <!-- Card 4: total de equipamentos inativos. -->
                     <div class="col-6 col-md-3">
+                        <!-- Cartão com leve sombra (`shadow-sm`). -->
                         <div class="card shadow-sm">
+                            <!-- Corpo interno do cartão. -->
                             <div class="card-body">
+                                <!-- Rótulo do indicador. -->
                                 <h6>Equipamentos Inativos</h6>
+                                <!-- Valor numérico preenchido dinamicamente pelo script (`#inactiveTotal`). -->
                                 <h2 id="inactiveTotal"></h2>
                             </div>
                         </div>
                     </div>
                 </div>
+                <!-- Linha que abriga a tabela de resumo dos equipamentos. -->
                 <div class="row">
+                    <!-- Tabela estilizada com linhas alternadas (`table-striped`) e destaque ao passar o mouse (`table-hover`). -->
                     <table class="table table-striped table-hover">
+                        <!-- Cabeçalho da tabela. -->
                         <thead>
+                            <!-- Linha de títulos das colunas. -->
                             <tr>
+                                <!-- Coluna do nome do equipamento. -->
                                 <th>Equipamento</th>
+                                <!-- Coluna do local onde o equipamento está. -->
                                 <th>Local</th>
+                                <!-- Coluna do status atual do equipamento. -->
                                 <th>Status</th>
                             </tr>
                         </thead>
+                        <!-- Corpo da tabela preenchido ou atualizado dinamicamente por `#equipmentsTable`. -->
                         <tbody id="equipmentsTable">
+                            <!-- Linha de exemplo inicial de equipamento ativo. -->
                             <tr>
+                                <!-- Nome do equipamento. -->
                                 <td>Empacotadora</td>
+                                <!-- Localização do equipamento. -->
                                 <td>Setor Peru A1</td>
+                                <!-- Status atual. -->
                                 <td>Ativo</td>
                             </tr>
+                            <!-- Linha de exemplo inicial de equipamento em manutenção. -->
                             <tr>
+                                <!-- Nome do equipamento. -->
                                 <td>Empacotadora Bandeja</td>
+                                <!-- Localização do equipamento. -->
                                 <td>Setor Peru A1</td>
+                                <!-- Status atual. -->
                                 <td>Manutenção</td>
                             </tr>
                         </tbody>
@@ -126,14 +191,22 @@
 
     </div>
 
+    <!-- Rodapé fixo/inferior centralizado com informações da disciplina e do sistema. -->
     <footer class="d-flex align-items-center justify-content-center bg-dark text-white">
+        <!-- Texto pequeno de identificação do projeto e turma. -->
         <small>2026 Sistema de Controle e Manutenção de Equipamentos ADS2026-2</small>
     </footer>
 
+    <!-- Carrega o bundle JavaScript do Bootstrap 5 (inclui Popper e componentes interativos). -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <!-- Carrega o Popper.js separadamente. -->
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+    <!-- Carrega o script principal do Bootstrap 5. -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js" integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y" crossorigin="anonymous"></script>
+    <!-- Carrega como módulo ES o serviço responsável por exibir notificações toast. -->
     <script type="module" src="../js//services/configToast.js"></script>
+    <!-- Carrega como módulo ES o script que alimenta os dados e interações do dashboard. -->
     <script type="module" src="../js/dashboard.js"></script>
+<!-- Fim do corpo da página. -->
 </body>
 </html>
