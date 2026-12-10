@@ -557,7 +557,7 @@ btnNewEquipament.addEventListener("click", async () => {
     equipmentCategory.value = "";
     nextPreventiveDate.value = "";
     imageUrl.src = "";
-    textImage = "Adicionar imagem do equipamento"
+    textImage.textContent = "Adicionar imagem do equipamento"
     
 
     modal.show();
