@@ -22,6 +22,11 @@ export function applyRoleToPage(role) {
     document.querySelectorAll("[data-role-admin]").forEach(element => {
         element.classList.toggle("d-none", currentRole !== "admin");
     });
+
+    document.querySelectorAll('[data-roles="userEditor"]').forEach(element => {
+        const isAllowed = currentRole === "admin" || currentRole === "editor" || currentRole === "viwer";
+        element.classList.toggle("d-none", !isAllowed);
+    });
 }
 
 export function isAdmin(role) {

@@ -207,6 +207,7 @@ onAuthStateChanged(auth, async (user) => {
 
     // Exibe saudação com o e-mail do usuário e aplica permissões conforme o perfil.
     userInfo.textContent = `Bem vindo! ${user.email}`;
+    
     applyRoleToPage(await getUserRole(user));
     // Busca as categorias na API.
     await loadCategories();

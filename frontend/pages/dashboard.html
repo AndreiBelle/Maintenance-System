@@ -51,18 +51,12 @@
                     <strong id="userInfo" class="text-center mt-3"></strong>
                     <!-- Navegação principal com links para as páginas do sistema. -->
                     <nav class="nav flex-column">
-                        <!-- Link para a página atual (Dashboard). -->
-                        <a class="btn btn-outline-black text-white mt-2 text-decoration-none active btn btn-link" href="#">Dashboard</a>
-                        <!-- Link para a tela de gerenciamento de equipamentos. -->
-                        <a class="btn btn-outline-black text-white mt-2 text-decoration-none active btn btn-link" href="../pages/equipments/equipments.html">Equipamento</a>
-                        <!-- Link para a tela de categorias de equipamentos. -->
-                        <a class="btn btn-outline-black text-white mt-2 text-decoration-none active btn btn-link" href="../pages/categories/categories.html">Categorias</a>
-                        <!-- Link para a tela de cadastro e consulta de técnicos. -->
-                        <a class="btn btn-outline-black text-white mt-2 text-decoration-none active btn btn-link" href="../pages/technicians/technicians.html">Tecnicos</a>
-                        <!-- Link para a tela de ordens de serviço. -->
-                        <a class="btn btn-outline-black text-white mt-2 text-decoration-none active btn btn-link" href="../pages/work-orders/work-orders.html">Ordens de Serviço</a>
-                        <!-- Link restrito a administradores (`data-role-admin`), oculto por padrão via `d-none`. -->
-                        <a class="btn btn-outline-black text-white mt-2 text-decoration-none btn btn-link d-none" data-role-admin href="../pages/users/users.html">Usuários</a>
+                        <a class="btn btn-outline-black text-white mt-2 text-decoration-none d-none" href="#">Dashboard</a>
+                        <a class="btn btn-outline-black text-white mt-2 text-decoration-none d-none" href="../equipments/equipments.html">Equipamento</a>
+                        <a class="btn btn-outline-black text-white mt-2 text-decoration-none active d-none" href="../categories/categories.html">Categorias</a>
+                        <a class="btn btn-outline-black text-white mt-2 text-decoration-none d-none" href="./technicians/technicians.html">Técnicos</a>
+                        <a class="btn btn-outline-black text-white mt-2 text-decoration-none" href="../work-orders/work-orders.html">Ordens de Serviço</a>
+                        <a class="btn btn-outline-black text-white mt-2 text-decoration-none d-none" data-role-admin href="../users/users.html">Usuários</a>
                     </nav>
                     <!-- Área inferior do menu reservada para o botão de sair/encerrar sessão. -->
                     <div class="d-flex mt-auto mt-lg-5">
