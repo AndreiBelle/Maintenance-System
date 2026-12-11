@@ -13,10 +13,7 @@ const buscarCep = async (cep) => {
 
     const endereco = await response.json();
 
-    return {
-        city: endereco.localidade,
-        state: endereco.uf
-    };
+    return console.log(endereco);
 };
 
 export { buscarCep };
