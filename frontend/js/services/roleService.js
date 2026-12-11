@@ -1,4 +1,4 @@
-const VALID_ROLES = ["admin", "editor", "viewer"];
+const VALID_ROLES = ["admin", "editor", "viewer", "technician"];
 
 export async function getUserRole(user) {
     const tokenResult = await user.getIdTokenResult();
@@ -10,7 +10,8 @@ export function getRoleLabel(role) {
     const labels = {
         admin: "Administrador",
         editor: "Editor",
-        viewer: "Visualizador"
+        viewer: "Visualizador",
+        technician: "Técnico"
     };
     return labels[role] || labels.viewer;
 }

@@ -19,7 +19,7 @@ const usersTable = document.getElementById("usersTable");
 // Contêiner principal da área de usuários (exibido apenas para administradores).
 const usersContent = document.getElementById("usersContent");
 // Lista de perfis válidos do sistema.
-const roles = ["admin", "editor", "viewer"];
+const roles = ["admin", "editor", "viewer", "technician"];
 
 // Lista em memória com os usuários carregados da API.
 let users = [];
