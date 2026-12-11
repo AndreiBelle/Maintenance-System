@@ -2,7 +2,7 @@
 const { firebaseAdminAuth } = require("../firebaseAdmin");
 
 // Lista de perfis de acesso válidos no sistema.
-const VALID_ROLES = ["admin", "editor", "viewer"];
+const VALID_ROLES = ["admin", "editor", "viewer", "technician"];
 
 // Padroniza um objeto `userRecord` retornado pelo Firebase Auth para o formato esperado pela aplicação.
 function toUser(userRecord) {
