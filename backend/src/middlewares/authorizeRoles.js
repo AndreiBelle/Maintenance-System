@@ -4,6 +4,7 @@ function authorizeRoles(...allowedRoles) {
     return (req, res, next) => {
         // Verifica se existe um usuário autenticado (`req.user`) e se o perfil dele está na lista permitida.
         if (!req.user || !allowedRoles.includes(req.user.role)) {
+            console.log(req.user)
             // Se não estiver autenticado ou não tiver permissão, bloqueia com status 403 (proibido).
             return res.status(403).json({
                 message: "Você não tem permissão para realizar esta ação."
