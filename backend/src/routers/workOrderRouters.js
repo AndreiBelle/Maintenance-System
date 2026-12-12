@@ -8,8 +8,8 @@ router.use(authenticateToken);
 
 router.get('/', getAllWorkOrders);
 router.post('/', authorizeRoles("admin", "editor", "technician"), createWorkOrder);
-router.put('/:id', authorizeRoles("admin", "editor, technician"), editWorkOrder);
-router.patch('/:id/status', authorizeRoles("admin", "editor, technician"), updateWorkOrderStatus);
+router.put('/:id', authorizeRoles("admin", "editor", "technician"), editWorkOrder);
+router.patch('/:id/status', authorizeRoles("admin", "editor", "technician"), updateWorkOrderStatus);
 router.get('/:id', getWorkOrderById);
 
 module.exports = router;
