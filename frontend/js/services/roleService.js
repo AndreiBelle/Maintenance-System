@@ -17,7 +17,7 @@ export function getRoleLabel(role) {
 }
 
 export function applyRoleToPage(role) {
-    const currentRole = VALID_ROLES.includes(role) ? role : "Aqui ta puxando errado!!";
+    const currentRole = VALID_ROLES.includes(role) ? role : "viewer";
     document.body.dataset.userRole = currentRole;
     document.querySelectorAll("[data-role-admin]").forEach(element => {
         element.classList.toggle("d-none", currentRole !== "admin");
