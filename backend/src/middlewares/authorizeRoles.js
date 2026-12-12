@@ -6,7 +6,7 @@ function authorizeRoles(...allowedRoles) {
         if (!req.user || !allowedRoles.includes(req.user.role)) {
             // Se não estiver autenticado ou não tiver permissão, bloqueia com status 403 (proibido).
             return res.status(403).json({
-                message: req.user
+                message: req.user.role
             });
         }
         // Se o perfil for permitido, libera a requisição para o próximo middleware ou controller.
