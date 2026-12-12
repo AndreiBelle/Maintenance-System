@@ -17,14 +17,14 @@ export function getRoleLabel(role) {
 }
 
 export function applyRoleToPage(role) {
-    const currentRole = VALID_ROLES.includes(role) ? role : "viewer";
+    const currentRole = VALID_ROLES.includes(role) ? role : "Aqui ta puxando errado!!";
     document.body.dataset.userRole = currentRole;
     document.querySelectorAll("[data-role-admin]").forEach(element => {
         element.classList.toggle("d-none", currentRole !== "admin");
     });
 
     document.querySelectorAll('[data-roles="userEditor"]').forEach(element => {
-        const isAllowed = currentRole === "admin" || currentRole === "editor" || currentRole === "viwer";
+        const isAllowed = currentRole === "admin" || currentRole === "editor" || currentRole === "viewer";
         element.classList.toggle("d-none", !isAllowed);
     });
 }
